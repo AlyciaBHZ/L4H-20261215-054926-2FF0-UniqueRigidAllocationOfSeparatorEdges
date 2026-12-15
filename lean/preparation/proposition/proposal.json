@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Lemma 3.4. Suppose Gis minimally Kr-weakly saturated. For the fixed S-decomposition\nU1,U2, there is a unique partition F1,F2 of the missing edges on S for which both graphs\nGi = G[Ui] + Fi are d-rigid. For this partition, both graphs are minimally Kr-weakly\nsaturated.",
+      "id": "rigidallocation",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    minimalSat (d+2) G → ∀ S U V, splitAt G d S U V →\n    ∃ F ⊆ missing G S,\n      minimalSat (d+2) (sideGraph G U F) ∧\n      minimalSat (d+2) (sideGraph G V (missing G S \\ F)) ∧\n      ∀ E ⊆ missing G S, (rigidAt d (sideGraph G U E) ∧\n        rigidAt d (sideGraph G V (missing G S \\ E))) ↔ E = F",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0cfd13ee97f02d3677e2e863df19210d631376f4",
+  "reading": {
+    "en": {
+      "contribution": "The unique rigid allocation also preserves minimal weak saturation.",
+      "credit": "Dubin and Peled prove Lemma 3.4 in Section 3.",
+      "motivation": "The uniqueness ranges over every rigid allocation.",
+      "statement": "Exactly one allocation makes both augmented sides generically rigid in dimension $d$. For this allocation each side on $m$ vertices admits the same completion rule and has $dm-\\binom{d+1}2$ edges.",
+      "title": "Unique rigid allocation of separator edges"
+    },
+    "zh": {
+      "contribution": "唯一的刚性分配也保持极小弱饱和性。",
+      "credit": "Dubin 和 Peled 在第三节证明引理 3.4。",
+      "motivation": "唯一性的范围包括所有保持刚性的分配。",
+      "statement": "恰有一种分配使两侧增广图均有 $d$ 维泛型刚性。此时每个有 $m$ 个顶点的增广图均能按同样规则补全，且有 $dm-\\binom{d+1}2$ 条边。",
+      "title": "分隔集缺边的唯一刚性分配"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-054926-2FF0-UniqueRigidAllocationOfSeparatorEdges",
+  "review_scope": {
+    "boundary_cases": "When the separator is complete both assigned sets must be empty.",
+    "correspondence": {
+      "conclusion": "Exactly one allocation makes both augmented sides generically rigid in dimension $d$. For this allocation each side on $m$ vertices admits the same completion rule and has $dm-\\binom{d+1}2$ edges.",
+      "correspondence": "Each candidate subset E specifies the other side by complement among missing edges. The biconditional with E equal to F tests all rigid allocations.",
+      "definitions": "Let $d\\ge2$. A simple graph on $n\\ge d+2$ vertices with $dn-\\binom{d+1}2$ edges admits completion by adding one edge at a time to form a new $K_{d+2}$. Fix two proper vertex subsets covering the graph, meeting in a set $S$ of $d$ vertices, with no cross edges outside $S$. Allocate all missing edges inside $S$ between the two induced sides.",
+      "hypotheses": "Both exclusive sides are nonempty and separated.",
+      "reviewer": "site-review-1Y3HoMntLwMgQ-o9B6nBSGP03pQy-IBJhvPclsk-4nE",
+      "scope": "p. 7, Lemma 3.4",
+      "source_statement": "Lemma 3.4. Suppose Gis minimally Kr-weakly saturated. For the fixed S-decomposition\nU1,U2, there is a unique partition F1,F2 of the missing edges on S for which both graphs\nGi = G[Ui] + Fi are d-rigid. For this partition, both graphs are minimally Kr-weakly\nsaturated."
+    },
+    "dependencies": "Finite sets, generic rank, unordered edges and completion relation.",
+    "domains": "Labelled finite simple graphs in dimension at least two.",
+    "nonvacuity": "Two cliques of order d plus one sharing d vertices admit one completion step.",
+    "preparer": "site-publication-0cfd13ee97f02d3677e2e863df19210d631376f4",
+    "reviewer": "site-review-1Y3HoMntLwMgQ-o9B6nBSGP03pQy-IBJhvPclsk-4nE",
+    "source_sha256": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f",
+    "target_digest": "769a26e4dc13e729f90fbea89cdfbbf033643c53cc37745c3f78a181eff8e512"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Oren Dubin",
+      "Yuval Peled"
+    ],
+    "locator": "p. 7, Lemma 3.4",
+    "path": "README.md",
+    "prior_credit": "Dubin and Peled prove Lemma 3.4 in Section 3.",
+    "revision": "0cfd13ee97f02d3677e2e863df19210d631376f4",
+    "sha256": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f"
+  },
+  "source_digest": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f",
+  "sources": {
+    "README.md": {
+      "sha256": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef rigidityMatrix {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) :\n    Matrix {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} (Fin n × Fin d) ℝ :=\n  fun e z =>\n    if z.1 = e.val.1 then p e.val.1 z.2 - p e.val.2 z.2\n    else if z.1 = e.val.2 then p e.val.2 z.2 - p e.val.1 z.2\n    else 0\n\ndef rankRigid {n d : ℕ} (G : SimpleGraph (Fin n)) (p : Fin n → Fin d → ℝ) : Prop :=\n  (rigidityMatrix G p).rank = d * n - Nat.choose (d + 1) 2\n\ndef genericPlacement {n d : ℕ} (p : Fin n → Fin d → ℝ) :=\n  AlgebraicIndependent ℚ (fun z : Fin n × Fin d => p z.1 z.2)\n\ndef minimalRigid {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) : Prop :=\n  G.edgeSet.ncard = d*n - Nat.choose (d+1) 2 ∧\n  ∀ p : Fin n → Fin d → ℝ, genericPlacement p → rankRigid G p\n\nabbrev Bar (d : ℕ) := {ij : Fin d × Fin d // ij.1 ≤ ij.2}\n\nabbrev TiedRow {n : ℕ} (d : ℕ) (G : SimpleGraph (Fin n)) :=\n  {e : Fin n × Fin n // e.1 < e.2 ∧ G.Adj e.1 e.2} ⊕ Bar d\n\nnoncomputable def tiedDet {n d : ℕ} (G : SimpleGraph (Fin n))\n    (a : Fin d ↪ Fin n) (ord : Fin n × Fin d ≃ TiedRow d G)\n    (p : Fin n → Fin d → ℝ) (x : Bar d → Fin d → ℝ) : ℝ :=\n  Matrix.det (fun i z : Fin n × Fin d =>\n    match ord i with\n    | .inl e => rigidityMatrix G p e z\n    | .inr b => if z.1 = a b.val.1 then p z.1 z.2 - x b z.2 else 0)\n\ndef normalized {n d : ℕ} (G : SimpleGraph (Fin n)) (P : (Fin n → Fin d → ℝ) → ℝ) : Prop :=\n  ∀ (a : Fin d ↪ Fin n) (g : Fin n × Fin d ≃ TiedRow d G)\n    (h : Fin d × Fin d ≃ TiedRow d (⊤ : SimpleGraph (Fin d))),\n    ∃ s : ℝ, (s = 1 ∨ s = -1) ∧ ∀ p x, tiedDet G a g p x =\n      s * tiedDet ⊤ (Function.Embedding.refl (Fin d)) h (p ∘ a) x * P p\n\ndef fills {V : Type} (r : ℕ) (G H : SimpleGraph V) : Prop :=\n  ∃ x y, x ≠ y ∧ ¬ G.Adj x y ∧\n    (∀ u v, H.Adj u v ↔ G.Adj u v ∨ (u = x ∧ v = y) ∨ (u = y ∧ v = x)) ∧\n    ∃ S : Finset V, S.card = r ∧ x ∈ S ∧ y ∈ S ∧\n      ∀ u ∈ S, ∀ v ∈ S, u ≠ v → H.Adj u v\n\ndef minimalSat {V : Type} [Fintype V] (r : ℕ) (G : SimpleGraph V) : Prop :=\n  Relation.ReflTransGen (fills r) G ⊤ ∧\n    G.edgeSet.ncard = (r-2)*Fintype.card V - Nat.choose (r-1) 2\n\ndef missing {n : ℕ} (G : SimpleGraph (Fin n)) (S : Finset (Fin n)) :\n    Set (Sym2 (Fin n)) :=\n  {e | ∃ x ∈ S, ∃ y ∈ S, x ≠ y ∧ ¬ G.Adj x y ∧ e = s(x,y)}\n\ndef sideGraph {n : ℕ} (G : SimpleGraph (Fin n)) (U : Finset (Fin n))\n    (F : Set (Sym2 (Fin n))) : SimpleGraph (Fin U.card) where\n  Adj i j := i ≠ j ∧ (G.Adj (U.orderEmbOfFin rfl i) (U.orderEmbOfFin rfl j) ∨\n    s(U.orderEmbOfFin rfl i,U.orderEmbOfFin rfl j) ∈ F)\n  symm := by\n    constructor\n    intro i j h\n    rw [Sym2.eq_swap]\n    exact ⟨h.1.symm, h.2.imp_left (fun hij => hij.symm)⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ndef splitAt {n : ℕ} (G : SimpleGraph (Fin n)) (d : ℕ) (S U V : Finset (Fin n)) :=\n  S.card = d ∧ U ∪ V = Finset.univ ∧ U ∩ V = S ∧\n  (U \\ S).Nonempty ∧ (V \\ S).Nonempty ∧\n  ∀ u ∈ U \\ S, ∀ v ∈ V \\ S, ¬ G.Adj u v\n\ndef rigidAt {m : ℕ} (d : ℕ) (H : SimpleGraph (Fin m)) :=\n  ∀ p : Fin m → Fin d → ℝ, genericPlacement p → rankRigid H p\n\ndef wishpool_target_prop : Prop :=\n  ∀ d n : ℕ, 2 ≤ d → d+2 ≤ n → ∀ G : SimpleGraph (Fin n),\n    minimalSat (d+2) G → ∀ S U V, splitAt G d S U V →\n    ∃ F ⊆ missing G S,\n      minimalSat (d+2) (sideGraph G U F) ∧\n      minimalSat (d+2) (sideGraph G V (missing G S \\ F)) ∧\n      ∀ E ⊆ missing G S, (rigidAt d (sideGraph G U E) ∧\n        rigidAt d (sideGraph G V (missing G S \\ E))) ↔ E = F",
+    "state": "preparing",
+    "target_digest": "769a26e4dc13e729f90fbea89cdfbbf033643c53cc37745c3f78a181eff8e512"
+  },
+  "target_id": "proposition"
+}
