@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-054926-2FF0-UniqueRigidAllocationOfSeparatorEdges",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "769a26e4dc13e729f90fbea89cdfbbf033643c53cc37745c3f78a181eff8e512",
+      "source": {
+        "revision": "0cfd13ee97f02d3677e2e863df19210d631376f4",
+        "path": "README.md",
+        "sha256": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f",
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 7, Lemma 3.4",
+        "prior_credit": "Dubin and Peled prove Lemma 3.4 in Section 3."
+      },
+      "reading": {
+        "en": {
+          "statement": "Exactly one allocation makes both augmented sides generically rigid in dimension $d$. For this allocation each side on $m$ vertices admits the same completion rule and has $dm-\\binom{d+1}2$ edges.",
+          "title": "Unique rigid allocation of separator edges",
+          "value": "The uniqueness ranges over every rigid allocation."
+        },
+        "zh": {
+          "statement": "恰有一种分配使两侧增广图均有 $d$ 维泛型刚性。此时每个有 $m$ 个顶点的增广图均能按同样规则补全，且有 $dm-\\binom{d+1}2$ 条边。",
+          "title": "分隔集缺边的唯一刚性分配",
+          "value": "唯一性的范围包括所有保持刚性的分配。"
+        }
+      }
+    }
+  }
 }
