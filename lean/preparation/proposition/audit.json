@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "When the separator is already a clique the single partition has both added-edge sets empty.",
+      "clause": "rigidallocation",
+      "conclusion": "The target requires both sides to be minimally completing and proves uniqueness among the generically rigid allocations.",
+      "definitions": "The first subset and its complement in the missing edges of the separator form the ordered partition.",
+      "dependencies": "Lemma 3.3 supplies both side completions after filling the separator and Kalai keeps the generic row span in the uniqueness argument.",
+      "hypotheses": "The separator has size d and each exclusive side is nonempty, so both augmented graphs lie in the full-rank domain.",
+      "nonvacuity": "Two complete simplices overlapping in exactly d vertices give a first example with this empty allocation.",
+      "quantifiers": "For every minimally completing graph and every fixed ordered separator split the target chooses one missing-edge allocation.",
+      "scope_and_credit": "Lemma 3.4 on pages seven and eight is the stronger Dubin and Peled allocator underlying Theorem 1.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3fadfe9466fb110ebd00f7dfc49b5e05144e986380a62f5f7a74865a1fb7a7b1",
+  "repository": "lean4human/L4H-20261215-054926-2FF0-UniqueRigidAllocationOfSeparatorEdges",
+  "reviewer_operation": "site-review-1Y3HoMntLwMgQ-o9B6nBSGP03pQy-IBJhvPclsk-4nE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "For every minimally completing graph and every fixed ordered separator split the target chooses one missing-edge allocation. The target requires both sides to be minimally completing and proves uniqueness among the generically rigid allocations. Lemma 3.3 supplies both side completions after filling the separator and Kalai keeps the generic row span in the uniqueness argument. Lemma 3.4 on pages seven and eight is the stronger Dubin and Peled allocator underlying Theorem 1.2.",
+  "source_digest": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f",
+  "target_id": "proposition"
+}

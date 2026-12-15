@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "769a26e4dc13e729f90fbea89cdfbbf033643c53cc37745c3f78a181eff8e512",
-      "source": {
-        "revision": "0cfd13ee97f02d3677e2e863df19210d631376f4",
-        "path": "README.md",
-        "sha256": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f",
-        "authors": [
-          "Oren Dubin",
-          "Yuval Peled"
-        ],
-        "locator": "p. 7, Lemma 3.4",
-        "prior_credit": "Dubin and Peled prove Lemma 3.4 in Section 3."
-      },
       "reading": {
         "en": {
           "statement": "Exactly one allocation makes both augmented sides generically rigid in dimension $d$. For this allocation each side on $m$ vertices admits the same completion rule and has $dm-\\binom{d+1}2$ edges.",
@@ -36,7 +23,44 @@
           "title": "分隔集缺边的唯一刚性分配",
           "value": "唯一性的范围包括所有保持刚性的分配。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "When the separator is complete both assigned sets must be empty.",
+        "correspondence": {
+          "conclusion": "Exactly one allocation makes both augmented sides generically rigid in dimension $d$. For this allocation each side on $m$ vertices admits the same completion rule and has $dm-\\binom{d+1}2$ edges.",
+          "correspondence": "Each candidate subset E specifies the other side by complement among missing edges. The biconditional with E equal to F tests all rigid allocations.",
+          "definitions": "Let $d\\ge2$. A simple graph on $n\\ge d+2$ vertices with $dn-\\binom{d+1}2$ edges admits completion by adding one edge at a time to form a new $K_{d+2}$. Fix two proper vertex subsets covering the graph, meeting in a set $S$ of $d$ vertices, with no cross edges outside $S$. Allocate all missing edges inside $S$ between the two induced sides.",
+          "hypotheses": "Both exclusive sides are nonempty and separated.",
+          "reviewer": "site-review-1Y3HoMntLwMgQ-o9B6nBSGP03pQy-IBJhvPclsk-4nE",
+          "scope": "p. 7, Lemma 3.4",
+          "source_statement": "Lemma 3.4. Suppose Gis minimally Kr-weakly saturated. For the fixed S-decomposition\nU1,U2, there is a unique partition F1,F2 of the missing edges on S for which both graphs\nGi = G[Ui] + Fi are d-rigid. For this partition, both graphs are minimally Kr-weakly\nsaturated."
+        },
+        "dependencies": "Finite sets, generic rank, unordered edges and completion relation.",
+        "domains": "Labelled finite simple graphs in dimension at least two.",
+        "evidence": {
+          "audit_sha256": "4673b344c1c1fb5f37c6c8954c7ee6829a087739d21989614674737abf4f33b2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3fadfe9466fb110ebd00f7dfc49b5e05144e986380a62f5f7a74865a1fb7a7b1"
+        },
+        "nonvacuity": "Two cliques of order d plus one sharing d vertices admit one completion step.",
+        "preparer": "site-publication-0cfd13ee97f02d3677e2e863df19210d631376f4",
+        "reviewer": "site-review-1Y3HoMntLwMgQ-o9B6nBSGP03pQy-IBJhvPclsk-4nE",
+        "source_sha256": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f",
+        "target_digest": "769a26e4dc13e729f90fbea89cdfbbf033643c53cc37745c3f78a181eff8e512"
+      },
+      "source": {
+        "authors": [
+          "Oren Dubin",
+          "Yuval Peled"
+        ],
+        "locator": "p. 7, Lemma 3.4",
+        "path": "README.md",
+        "prior_credit": "Dubin and Peled prove Lemma 3.4 in Section 3.",
+        "revision": "0cfd13ee97f02d3677e2e863df19210d631376f4",
+        "sha256": "c8771d1e1daa33d7b8e477f940ba58537d0df617b0d6fae837e57997da6fb78f"
+      },
+      "state": "ready",
+      "target_digest": "769a26e4dc13e729f90fbea89cdfbbf033643c53cc37745c3f78a181eff8e512"
     }
   }
 }
